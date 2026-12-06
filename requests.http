@@ -1,0 +1,78 @@
+### 1. Registrar un libro
+POST http://localhost:3000/api/libros
+Content-Type: application/json
+
+{
+  "titulo": "Cien años de soledad",
+  "autor": "Gabriel García Márquez",
+  "anio": 1967,
+  "isbn": "222"
+}
+
+### 2. Consultar todos los libros
+GET http://localhost:3000/api/libros
+
+### 3. Filtrar libros por autor
+GET http://localhost:3000/api/libros?autor=Gabriel
+
+### 4. Consultar un libro por ID
+GET http://localhost:3000/api/libros/1
+
+### 5. Registrar un libro sin autor (ERROR 400)
+POST http://localhost:3000/api/libros
+Content-Type: application/json
+
+{
+  "titulo": "Libro sin autor"
+}
+
+### 6. Registrar un ISBN duplicado (ERROR 409)
+POST http://localhost:3000/api/libros
+Content-Type: application/json
+
+{
+  "titulo": "Otro libro",
+  "autor": "Otro autor",
+  "isbn": "111"
+}
+
+### 7. Consultar un libro inexistente (ERROR 404)
+GET http://localhost:3000/api/libros/9999
+
+### 8. Actualizar un libro
+PUT http://localhost:3000/api/libros/1
+Content-Type: application/json
+
+{
+  "titulo": "El Aleph - Edición actualizada",
+  "autor": "Jorge Luis Borges",
+  "anio": 1949,
+  "isbn": "111"
+}
+
+### 9. Registrar un préstamo
+POST http://localhost:3000/api/prestamos
+Content-Type: application/json
+
+{
+  "libro_id": 1,
+  "nombre_usuario": "Anahi"
+}
+
+### 10. Consultar todos los préstamos
+GET http://localhost:3000/api/prestamos
+
+### 11. Intentar prestar un libro no disponible (ERROR 409)
+POST http://localhost:3000/api/prestamos
+Content-Type: application/json
+
+{
+  "libro_id": 1,
+  "nombre_usuario": "Sergio"
+}
+
+### 12. Devolver un préstamo
+PUT http://localhost:3000/api/prestamos/2/devolver
+
+### 13. Eliminar un libro
+DELETE http://localhost:3000/api/libros/1
